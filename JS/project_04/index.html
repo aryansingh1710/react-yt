@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income Tax Calculator</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #333;
+      margin: 0;
+    }
+
+    h1 {
+      color: #d6336c;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px rgba(214, 51, 108, 0.2);
+    }
+
+    form {
+      background: white;
+      padding: 25px 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    input {
+      padding: 10px 15px;
+      width: 200px;
+      border: 2px solid #d6336c;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      text-align: center;
+    }
+
+    button {
+      background: #d6336c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #f06595;
+      transform: scale(1.05);
+    }
+
+    h2 {
+      margin-top: 20px;
+      font-weight: normal;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>💰 Income Tax Calculator (FY 2025–26)</h1>
+
+  <form id="taxForm">
+    <input type="number" class="income" placeholder="Enter your income ₹" required>
+    <button type="submit">Calculate Tax</button>
+  </form>
+
+  <h2 id="result"></h2>
+
+  <script>
+    const form = document.getElementById("taxForm");
+    const incomeInput = document.querySelector(".income");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const income = parseFloat(incomeInput.value);
+
+      if (isNaN(income) || income < 0) {
+        result.textContent = "⚠️ Please enter a valid income amount.";
+        result.style.color = "red";
+        return;
+      }
+
+      // Calculate tax as per new slab
+      let tax = 0;
+      if (income <= 400000) tax = 0;
+      else if (income <= 800000) tax = (income - 400000) * 0.05;
+      else if (income <= 1200000) tax = (400000 * 0.05) + (income - 800000) * 0.10;
+      else if (income <= 1600000) tax = (400000 * 0.05) + (400000 * 0.10) + (income - 1200000) * 0.15;
+      else if (income <= 2000000) tax = (400000 * 0.05) + (400000 * 0.10) + (400000 * 0.15) + (income - 1600000) * 0.20;
+      else if (income <= 2400000) tax = (400000 * 0.05) + (400000 * 0.10) + (400000 * 0.15) + (400000 * 0.20) + (income - 2000000) * 0.25;
+      else tax = (400000 * 0.05) + (400000 * 0.10) + (400000 * 0.15) + (400000 * 0.20) + (400000 * 0.25) + (income - 2400000) * 0.30;
+
+      const effectiveRate = ((tax / income) * 100).toFixed(2);
+      result.style.color = "#333";
+      result.innerHTML = `
+        🧾 <strong>Total Tax Payable:</strong> ₹${tax.toFixed(2)} <br>
+        📊 <strong>Effective Tax Rate:</strong> ${effectiveRate}%
+      `;
+    });
+  </script>
+</body>
+</html>

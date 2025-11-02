@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Click Circle Animation</title>
+  <style>
+    body {
+      background-color: black;
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      /* cursor: crosshair; */
+    }
+
+    .circle {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      opacity: 0.9;
+      transition: transform 5s ease-out, opacity 5s ease-out;
+      /* box-shadow: 0 0 20px white; */
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const body = document.querySelector("body");
+
+    body.addEventListener("click", (e) => {
+      const circle = document.createElement("div");
+      circle.classList.add("circle");
+      circle.textContent="hi";
+
+      const colors = ["red", "orange", "green", "yellow", "blue", "gold"];
+      circle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+      circle.style.top = `${e.clientY}px`;
+      circle.style.left = `${e.clientX}px`;
+
+      body.append(circle);
+
+      // Animate circle (expand + fade)
+      setTimeout(() => {
+        circle.style.transform = "translate(-50%, -50%) scale(3)";
+        circle.style.opacity = "0";
+      }, 50);
+
+      // Remove after animation
+      setTimeout(() => {
+        circle.remove();
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

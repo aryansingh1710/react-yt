@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Calculator 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, #ff6ec4, #7873f5);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      animation: glow 2s infinite alternate;
+      margin-bottom: 30px;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff9a9e, 0 0 20px #fad0c4, 0 0 30px #fcb69f;
+      }
+      to {
+        text-shadow: 0 0 20px #ffdde1, 0 0 40px #ff9a9e, 0 0 60px #fad0c4;
+      }
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    input {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff758c, #ff7eb3);
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ffb6c1;
+    }
+
+    h2 {
+      margin-top: 25px;
+      font-size: 1.5rem;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+
+    /* floating hearts animation */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 1.5rem;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>💘 Love Calculator 💘</h1>
+
+  <form id="loveForm">
+    <input type="text" id="boy" placeholder="Boy Name" required>
+    <input type="text" id="girl" placeholder="Girl Name" required>
+    <button type="button" id="checkBtn">Check Love %</button>
+  </form>
+
+  <h2 id="result"></h2>
+
+  <script>
+    const button = document.getElementById("checkBtn");
+    const result = document.getElementById("result");
+
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const boy = document.getElementById("boy").value.trim();
+      const girl = document.getElementById("girl").value.trim();
+
+      if (!boy || !girl) {
+        result.textContent = "Please enter both names 💔";
+        result.style.color = "lightgray";
+        return;
+      }
+
+      const lovePercent = Math.floor(Math.random() * 101);
+      result.textContent = `💖 ${boy} ❤️ ${girl} = ${lovePercent}% 💖`;
+
+      if (lovePercent < 40) result.style.color = "lightcoral";
+      else if (lovePercent < 75) result.style.color = "orange";
+      else result.style.color = "pink";
+
+      createHearts();
+    });
+
+    // Floating hearts animation
+    function createHearts() {
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+    }
+  </script>
+</body>
+</html>

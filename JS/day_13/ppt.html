@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCC in India: A Path to One Law, One Nation?</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for navigation arrows and visuals -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for professional, dark presentation theme */
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Deep, dark gradient for a premium look */
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); 
+            color: #e2e8f0; /* Light gray text */
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; 
+        }
+
+        .slide {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: scale(0.95) translateX(100%); /* Start scaled down and right */
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateX(0); /* Final state */
+            position: relative;
+        }
+
+        .slide-content {
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            border-radius: 1.5rem;
+            padding: 2.5rem 4rem;
+            background-color: #1f2937; /* Slightly distinct content box */
+            /* Subtle blue glow/shadow */
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2), 0 4px 15px rgba(0, 0, 0, 0.5); 
+        }
+
+        /* --- New: Advanced Content Animation --- */
+        .animated-content {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98); /* Start lower and slightly smaller */
+            filter: blur(5px); /* Start blurry */
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        filter 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* When the slide is active, content items move to final position, become visible and sharp */
+        .slide.active .animated-content {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Staggered Delay */
+        .slide.active .animated-content:nth-child(1) { transition-delay: 0.1s; }
+        .slide.active .animated-content:nth-child(2) { transition-delay: 0.2s; }
+        .slide.active .animated-content:nth-child(3) { transition-delay: 0.3s; }
+        .slide.active .animated-content:nth-child(4) { transition-delay: 0.4s; }
+        .slide.active .animated-content:nth-child(5) { transition-delay: 0.5s; }
+        .slide.active .animated-content:nth-child(6) { transition-delay: 0.6s; }
+        .slide.active .animated-content:nth-child(7) { transition-delay: 0.7s; }
+
+        /* Card Hover Effect */
+        .key-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .key-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Progress Bar Styling */
+        #progress-bar-container {
+            height: 6px;
+            background-color: #334155;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 20;
+        }
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #3b82f6; /* Blue for progress */
+            transition: width 0.3s ease-in-out;
+        }
+
+        /* Responsive typography */
+        @media (max-width: 768px) {
+            .slide-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div id="presentation-container" class="slide-container">
+        
+        <!-- Slide 1: Title Slide -->
+        <div id="slide-1" class="slide active">
+            <div class="slide-content text-center">
+                <div class="animated-content mb-8">
+                    <img src="https://placehold.co/400x200/1e293b/93c5fd?text=CODE+OF+JUSTICE" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x200/1e293b/93c5fd?text=JUSTICE'" 
+                         class="mx-auto rounded-lg shadow-xl" alt="Placeholder image representing law and justice">
+                </div>
+                <h1 class="animated-content font-extrabold text-indigo-400 mb-4 tracking-tight text-5xl">
+                    The Uniform Civil Code (UCC)
+                </h1>
+                <h2 class="animated-content text-3xl font-light mb-10 text-gray-200">
+                    A Critical Analysis: One Law, One Nation?
+                </h2>
+                <p class="animated-content text-xl text-gray-400">
+                    Presented by Gemini AI | <span class="text-sm">Swipe or use arrow keys to navigate.</span>
+                </p>
+                
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction to UCC -->
+        <div id="slide-2" class="slide">
+            <div class="slide-content">
+                <h2 class="animated-content text-indigo-400 mb-6 text-center font-semibold text-3xl">1. Defining the UCC and Article 44</h2>
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2">
+                        <ul class="space-y-5 text-xl list-disc list-inside">
+                            <li class="animated-content">
+                                **What is it?** A proposal for a single set of laws governing personal matters for **all** citizens, irrespective of religion.
+                            </li>
+                            <li class="animated-content">
+                                **Areas of Focus:** Marriage, Divorce, Maintenance, Inheritance, Adoption, and Succession.
+                            </li>
+                            <li class="animated-content text-yellow-300 bg-gray-700/50 p-3 rounded-lg key-card">
+                                **Legal Basis: Article 44 (DPSP).** The State shall endeavor to secure a UCC throughout India.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 mt-6 md:mt-0 animated-content">
+                         <img src="https://placehold.co/300x250/374151/d1d5db?text=CONSTITUTION+OF+INDIA" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x250/374151/d1d5db?text=CONSTITUTION'" 
+                             class="mx-auto rounded-lg shadow-xl" alt="Placeholder image of the Indian Constitution">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Personal Laws in India -->
+        <div id="slide-3" class="slide">
+            <div class="slide-content">
+                <h2 class="animated-content text-indigo-400 mb-6 text-center font-semibold text-3xl">2. The Existing Legal Pluralism</h2>
+                <div class="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 text-xl">
+                    <div class="md:w-1/2 animated-content bg-gray-700/30 p-4 rounded-xl key-card">
+                        <h3 class="text-amber-300 mb-3 font-medium flex items-center"><i data-lucide="scale" class="w-5 h-5 mr-2"></i> Current System: Separate Laws</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li>**Codified:** Hindu, Sikh, Jain, Buddhist laws are reformed and codified.</li>
+                            <li>**Uncodified:** Muslim Personal Law (Shariat) remains largely uncodified.</li>
+                            <li>**Others:** Separate codified laws for Christians and Parsis.</li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 animated-content bg-gray-700/30 p-4 rounded-xl key-card" style="transition-delay: 0.4s;">
+                        <h3 class="text-amber-300 mb-3 font-medium flex items-center"><i data-lucide="users" class="w-5 h-5 mr-2"></i> Secular Alternatives</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li>**Special Marriage Act (1954):** Allows marriage across religions.</li>
+                            <li>**Uniform Criminal Code:** All citizens already share the same laws for crime.</li>
+                            <li>**Goa Civil Code:** The only state with a de-facto UCC.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: The Shah Bano Case (1985) - A Turning Point -->
+        <div id="slide-6" class="slide">
+            <div class="slide-content">
+                <h2 class="animated-content text-red-400 mb-6 text-center font-semibold text-3xl">3. The Watershed Moment: Shah Bano Case (1985)</h2>
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                     <div class="md:w-1/2 animated-content">
+                         <img src="https://placehold.co/300x250/dc2626/fef2f2?text=SHAH+BANO+VERDICT" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x250/dc2626/fef2f2?text=VERDICT'" 
+                             class="mx-auto rounded-lg shadow-xl" alt="Placeholder image representing a court verdict">
+                    </div>
+                    <div class="md:w-1/2">
+                        <ul class="space-y-4 text-xl list-disc list-inside">
+                            <li class="animated-content">**The Ruling:** Supreme Court granted maintenance to a divorced Muslim woman under secular law (CrPC Section 125).</li>
+                            <li class="animated-content">**The Uproar:** Triggered intense debate over secular law's role in religious personal matters.</li>
+                            <li class="animated-content text-red-300 bg-gray-700/50 p-3 rounded-lg key-card">
+                                **The Reversal:** Parliament passed a law in 1986 to dilute the SC verdict, showing the political sensitivity of UCC.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Arguments In Favour (Equality & Justice) -->
+        <div id="slide-7" class="slide">
+            <div class="slide-content">
+                <h2 class="animated-content text-green-400 mb-8 text-center font-semibold text-3xl">4. Arguments IN FAVOUR: The Case for Equality</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="animated-content p-6 bg-green-900/40 rounded-xl key-card">
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-green-300"><i data-lucide="handshake" class="w-6 h-6 mr-2"></i> Gender Equality</h3>
+                        <p class="text-gray-300">Removes discriminatory provisions (e.g., in polygamy, unequal inheritance) for women across all faiths.</p>
+                    </div>
+                    <div class="animated-content p-6 bg-green-900/40 rounded-xl key-card" style="transition-delay: 0.2s;">
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-green-300"><i data-lucide="flag" class="w-6 h-6 mr-2"></i> National Unity</h3>
+                        <p class="text-gray-300">Fosters a common national identity and loyalty to the Indian legal system.</p>
+                    </div>
+                    <div class="animated-content p-6 bg-green-900/40 rounded-xl key-card" style="transition-delay: 0.4s;">
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-green-300"><i data-lucide="gavel" class="w-6 h-6 mr-2"></i> Legal Clarity</h3>
+                        <p class="text-gray-300">Simplifies the legal system, making judicial processes faster and clearer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Arguments Against (Fundamental Rights, Diversity) -->
+        <div id="slide-9" class="slide">
+            <div class="slide-content">
+                <h2 class="animated-content text-red-400 mb-8 text-center font-semibold text-3xl">5. Arguments AGAINST: Diversity and Rights</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="animated-content p-6 bg-red-900/40 rounded-xl key-card">
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-red-300"><i data-lucide="shield-x" class="w-6 h-6 mr-2"></i> Religious Freedom</h3>
+                        <p class="text-gray-300">Concerns that UCC may violate Article 25 (right to practice religion), as personal laws are integral to faith.</p>
+                    </div>
+                    <div class="animated-content p-6 bg-red-900/40 rounded-xl key-card" style="transition-delay: 0.2s;">
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-red-300"><i data-lucide="flower" class="w-6 h-6 mr-2"></i> Cultural Diversity</h3>
+                        <p class="text-gray-300">Fear that uniformity will destroy the unique cultural practices of minority and tribal communities.</p>
+                    </div>
+                    <div class="animated-content p-6 bg-red-900/40 rounded-xl key-card" style="transition-delay: 0.4s;">
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-red-300"><i data-lucide="alert-octagon" class="w-6 h-6 mr-2"></i> Imposition Fears</h3>
+                        <p class="text-gray-300">Worry that a UCC might simply impose the majority community's practices on others.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Case Study - Goa Civil Code -->
+        <div id="slide-12" class="slide">
+            <div class="slide-content">
+                <h2 class="animated-content text-indigo-400 mb-6 text-center font-semibold text-3xl">6. Case Study: The Goa Civil Code</h2>
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                     <div class="md:w-1/2">
+                         <ul class="space-y-4 text-xl list-disc list-inside">
+                            <li class="animated-content">**Origin:** Inherited from the Portuguese Civil Code of 1867.</li>
+                            <li class="animated-content">**Unique Feature 1:** Spousal property is owned jointly (communion of assets).</li>
+                            <li class="animated-content">**Unique Feature 2:** Equal rights to property for sons and daughters.</li>
+                            <li class="animated-content text-green-300 bg-gray-700/50 p-3 rounded-lg key-card">
+                                **Implication:** It shows that a uniform civil law can successfully operate within India’s diverse society.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 mt-6 md:mt-0 animated-content">
+                         <img src="https://placehold.co/300x250/1e293b/84cc16?text=GOA+MODEL" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x250/1e293b/84cc16?text=GOA'" 
+                             class="mx-auto rounded-lg shadow-xl" alt="Placeholder image representing the state of Goa">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: The Way Forward and Recommendations -->
+        <div id="slide-13" class="slide">
+            <div class="slide-content">
+                <h2 class="animated-content text-indigo-400 mb-6 text-center font-semibold text-3xl">7. Charting the Course: Recommendations</h2>
+                <ul class="space-y-4 text-xl list-disc list-inside">
+                    <li class="animated-content">
+                        **Consensus Building:** A broad national dialogue and political consensus are essential before drafting the final law.
+                    </li>
+                    <li class="animated-content text-amber-300 bg-gray-700/50 p-3 rounded-lg key-card">
+                        **Blend, Not Replace:** The UCC should be a 'synthesis'—blending the most progressive elements of all laws—rather than imposing one single code.
+                    </li>
+                    <li class="animated-content">
+                        **Phased Approach:** Focus on removing discriminatory practices from all existing personal laws first (e.g., in matters of guardianship or inheritance).
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Conclusion -->
+        <div id="slide-14" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="animated-content text-amber-300 mb-6 font-extrabold text-4xl">Conclusion: The Great Balancing Act</h2>
+                <p class="animated-content text-2xl font-light mb-8 text-gray-200">
+                    The UCC is about balancing **Constitutional Equality** (Article 44) with **Religious and Cultural Freedom** (Article 25).
+                </p>
+                <div class="flex justify-center space-x-8">
+                    <div class="animated-content p-6 bg-red-800/40 rounded-xl w-full md:w-1/2 key-card">
+                        <p class="font-bold text-2xl mb-2 flex items-center justify-center text-red-300"><i data-lucide="trending-down" class="w-6 h-6 mr-2"></i> The Dilemma</p>
+                        <p class="text-gray-300">How to forge unity without destroying India's rich diversity?</p>
+                    </div>
+                    <div class="animated-content p-6 bg-green-800/40 rounded-xl w-full md:w-1/2 key-card" style="transition-delay: 0.2s;">
+                        <p class="font-bold text-2xl mb-2 flex items-center justify-center text-green-300"><i data-lucide="trending-up" class="w-6 h-6 mr-2"></i> The Objective</p>
+                        <p class="text-gray-300">To ensure dignity and justice for *all* citizens, especially women and children.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- End of Slides -->
+    </div>
+
+    <!-- Navigation Controls -->
+    <div id="controls" class="fixed bottom-0 left-0 right-0 p-4 flex justify-between bg-black/50 backdrop-blur-sm z-10">
+        <button id="prevBtn" onclick="prevSlide()" disabled
+            class="nav-btn p-3 rounded-full text-white disabled:opacity-30 disabled:cursor-not-allowed">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <span id="slide-number" class="text-white text-lg font-mono self-center">1 / 8</span>
+        <button id="nextBtn" onclick="nextSlide()"
+            class="nav-btn p-3 rounded-full text-white">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript for Presentation Logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        let currentSlide = 1;
+        // Total slides reduced and consolidated for a tighter, more engaging presentation flow
+        const totalSlides = 8; 
+        const slides = [];
+
+        // --- DOM Elements ---
+        const slideContainer = document.getElementById('presentation-container');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideNumberSpan = document.getElementById('slide-number');
+        const progressBar = document.getElementById('progress-bar');
+
+        // Populate slides array and set initial state
+        window.onload = function() {
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (slide) {
+                    slides.push(slide);
+                    if (i !== 1) {
+                        slide.classList.remove('active');
+                    }
+                }
+            }
+            updateUI();
+        }
+
+        // --- Core Slide Update Function ---
+        function showSlide(index) {
+            if (index < 1 || index > totalSlides) return;
+
+            // Deactivate current slide
+            const oldSlide = document.getElementById(`slide-${currentSlide}`);
+            if (oldSlide) {
+                oldSlide.classList.remove('active');
+            }
+
+            // Update state
+            currentSlide = index;
+
+            // Activate new slide
+            const newSlide = document.getElementById(`slide-${currentSlide}`);
+            if (newSlide) {
+                newSlide.classList.add('active');
+                newSlide.scrollTop = 0; // Reset scroll
+            }
+
+            updateUI();
+        }
+
+        // --- Navigation Functions ---
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // --- UI State Update ---
+        function updateUI() {
+            slideNumberSpan.textContent = `${currentSlide} / ${totalSlides}`;
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+            
+            // Update Progress Bar
+            const progress = (currentSlide / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // --- Keyboard Navigation ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // --- Touch/Swipe Navigation for Mobile ---
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const swipeThreshold = 50; 
+
+        slideContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        slideContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, false);
+
+        function handleGesture() {
+            const deltaX = touchEndX - touchStartX;
+
+            if (Math.abs(deltaX) > swipeThreshold) {
+                if (deltaX < 0) {
+                    // Swiped Left (move to next slide)
+                    nextSlide();
+                } else if (deltaX > 0) {
+                    // Swiped Right (move to previous slide)
+                    prevSlide();
+                }
+            }
+            touchStartX = 0;
+            touchEndX = 0;
+        }
+
+    </script>
+
+</body>
+</html>
